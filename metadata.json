@@ -1,0 +1,5 @@
+{
+  "name": "OpenGov India - CPPP Monitor",
+  "description": "A transparency dashboard for monitoring Indian public procurement (CPPP ePublishing), identifying red-flag indicators, and generating evidence packs for civil society and journalists.",
+  "requestFramePermissions": []
+}
