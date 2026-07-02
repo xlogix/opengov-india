@@ -2,6 +2,9 @@
 
 Design specs and implementation plans for OpenGov India features.
 
+The north-star plan for the whole platform is [platform-overview.md](platform-overview.md);
+read it first. Each phase then has its own folder (below).
+
 ## Structure
 
 ```
@@ -34,11 +37,11 @@ plan, or both. Git history tracks dates.
 
 ## Areas
 
-Group shipped work under a stable area. Current areas track the platform's
-subsystems:
+Areas track the platform's subsystems, one folder per phase (see
+[platform-overview.md](platform-overview.md) for how they fit together):
 
 - `data-foundation/` - ingestion, normalization, datastore, read API
-- `risk-engine/` - deterministic red-flag signal computation
-- `agents/` - monitoring loop, investigation agents, briefings
-- `frontend/` - dashboard, evidence viewer, screens
-- `infrastructure/` - build, CI/CD, deploy
+- `risk-engine/` - deterministic red-flag signals plus the statistical/ML layer
+- `agents/` - monitoring loop, investigation agents, NL copilot, orchestrator
+- `delivery/` - briefings, watchlists, alerts, evidence viewer
+- `infrastructure/` - build, CI/CD, deploy, observability
