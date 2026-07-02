@@ -323,7 +323,7 @@ export const IngestionCenter: React.FC<Props> = ({ onTenderIngested }) => {
 
               <button
                 onClick={runIngestion}
-                disabled={isSyncing || (syncMode === 'paste' ? !pasteData : !inputValue)}
+                disabled={isSyncing || (syncMode === 'paste' ? !pasteData.trim() : !inputValue.trim())}
                 className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-blue-700 disabled:opacity-50 transition-all shadow-lg shadow-blue-200"
               >
                 {isSyncing ? <RotateCw className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5" />}

@@ -31,7 +31,15 @@ export const Timeline: React.FC<Props> = ({ tender }) => {
           },
         ]
       : []),
-  ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  ].sort((a, b) => {
+    const timeA = new Date(a.date).getTime();
+    const timeB = new Date(b.date).getTime();
+    // Ingested dates can be unparseable; push NaN to the end instead of letting it scramble the sort.
+    if (isNaN(timeA) && isNaN(timeB)) return 0;
+    if (isNaN(timeA)) return 1;
+    if (isNaN(timeB)) return -1;
+    return timeA - timeB;
+  });
 
   return (
     <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
@@ -44,7 +52,9 @@ export const Timeline: React.FC<Props> = ({ tender }) => {
           </div>
           <div>
             <p className="text-xs text-slate-500 font-medium">
-              {new Date(event.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+              {isNaN(new Date(event.date).getTime())
+                ? 'N/A'
+                : new Date(event.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
             </p>
             <h4 className="text-sm font-semibold text-slate-800">{event.label}</h4>
           </div>
