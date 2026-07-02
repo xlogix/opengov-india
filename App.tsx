@@ -1,48 +1,50 @@
-
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { TenderNotice, TenderStatus, RiskSeverity } from './types';
 import { MOCK_TENDERS } from './data/mockData';
 import { TenderDetail } from './components/TenderDetail';
 import { RiskBadge } from './components/RiskBadge';
 import { IngestionCenter } from './components/IngestionCenter';
-import { 
-  Search, 
-  Filter, 
-  LayoutDashboard, 
-  Map, 
-  FileText, 
-  Settings,
+import {
+  Search,
+  LayoutDashboard,
+  Map,
+  FileText,
   Calendar,
   Building2,
   ChevronRight,
   TrendingUp,
   AlertCircle,
-  Database
+  Database,
 } from 'lucide-react';
+
+type TabId = 'dashboard' | 'map' | 'reports' | 'alerts' | 'ingestion';
 
 const App: React.FC = () => {
   const [selectedTender, setSelectedTender] = useState<TenderNotice | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'map' | 'reports' | 'alerts' | 'ingestion'>('dashboard');
+  const [activeTab, setActiveTab] = useState<TabId>('dashboard');
   const [tenders, setTenders] = useState<TenderNotice[]>(MOCK_TENDERS);
 
   const filteredTenders = useMemo(() => {
-    return tenders.filter(t => 
-      t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.referenceNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.org.name.toLowerCase().includes(searchQuery.toLowerCase())
-    ).sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+    return tenders
+      .filter(
+        (t) =>
+          t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          t.referenceNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          t.org.name.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
   }, [searchQuery, tenders]);
 
   const stats = useMemo(() => {
     const total = tenders.length;
-    const highRisk = tenders.filter(t => t.indicators.some(i => i.severity === RiskSeverity.HIGH)).length;
+    const highRisk = tenders.filter((t) => t.indicators.some((i) => i.severity === RiskSeverity.HIGH)).length;
     const totalValue = tenders.reduce((sum, t) => sum + (t.estimatedValue || 0), 0);
     return { total, highRisk, totalValue };
   }, [tenders]);
 
   const handleIngestedTender = (newTender: TenderNotice) => {
-    setTenders(prev => [newTender, ...prev]);
+    setTenders((prev) => [newTender, ...prev]);
   };
 
   if (selectedTender) {
@@ -55,10 +57,16 @@ const App: React.FC = () => {
       <aside className="w-64 bg-slate-900 text-slate-300 hidden md:flex flex-col border-r border-slate-800">
         <div className="p-6">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">OG</div>
-            <h1 className="font-bold text-white text-lg leading-tight">OpenGov<br/><span className="text-blue-400 text-xs">INDIA MONITOR</span></h1>
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+              OG
+            </div>
+            <h1 className="font-bold text-white text-lg leading-tight">
+              OpenGov
+              <br />
+              <span className="text-blue-400 text-xs">INDIA MONITOR</span>
+            </h1>
           </div>
-          
+
           <nav className="space-y-2">
             {[
               { id: 'dashboard', label: 'Tender Dashboard', icon: LayoutDashboard },
@@ -66,10 +74,10 @@ const App: React.FC = () => {
               { id: 'reports', label: 'Evidence Packs', icon: FileText },
               { id: 'alerts', label: 'Risk Alerts', icon: AlertCircle },
               { id: 'ingestion', label: 'Ingestion Engine', icon: Database },
-            ].map(item => (
+            ].map((item) => (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id as any)}
+                onClick={() => setActiveTab(item.id as TabId)}
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   activeTab === item.id ? 'bg-blue-600 text-white' : 'hover:bg-slate-800'
                 }`}
@@ -108,7 +116,7 @@ const App: React.FC = () => {
               />
             </div>
           </div>
-          
+
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex flex-col items-end text-right">
               <p className="text-xs font-bold text-slate-900">Live Pilot V1</p>
@@ -130,7 +138,12 @@ const App: React.FC = () => {
               {[
                 { label: 'Monitored Tenders', value: stats.total, icon: FileText, color: 'text-blue-600' },
                 { label: 'High Risk Flags', value: stats.highRisk, icon: AlertCircle, color: 'text-red-600' },
-                { label: 'Total Value Tracked', value: `₹${(stats.totalValue / 10000000).toFixed(1)} Cr`, icon: TrendingUp, color: 'text-emerald-600' },
+                {
+                  label: 'Total Value Tracked',
+                  value: `₹${(stats.totalValue / 10000000).toFixed(1)} Cr`,
+                  icon: TrendingUp,
+                  color: 'text-emerald-600',
+                },
                 { label: 'Pipeline Nodes', value: '3', icon: Database, color: 'text-slate-600' },
               ].map((stat, i) => (
                 <div key={i} className="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
@@ -148,13 +161,15 @@ const App: React.FC = () => {
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-slate-800">Extraction Queue & Archived Notices</h2>
                 <div className="flex gap-2">
-                  <button className="text-xs font-bold text-blue-600 px-3 py-1 bg-blue-50 rounded hover:bg-blue-100">Export All</button>
+                  <button className="text-xs font-bold text-blue-600 px-3 py-1 bg-blue-50 rounded hover:bg-blue-100">
+                    Export All
+                  </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4">
-                {filteredTenders.map(tender => (
-                  <div 
+                {filteredTenders.map((tender) => (
+                  <div
                     key={tender.id}
                     onClick={() => setSelectedTender(tender)}
                     className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-blue-200 transition-all cursor-pointer group"
@@ -165,9 +180,13 @@ const App: React.FC = () => {
                           <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
                             {tender.referenceNumber}
                           </span>
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                            tender.status === TenderStatus.ACTIVE ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'
-                          }`}>
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                              tender.status === TenderStatus.ACTIVE
+                                ? 'bg-emerald-100 text-emerald-700'
+                                : 'bg-slate-100 text-slate-600'
+                            }`}
+                          >
                             {tender.status}
                           </span>
                         </div>
@@ -190,7 +209,7 @@ const App: React.FC = () => {
                       </div>
 
                       <div className="flex flex-col sm:flex-row lg:flex-col gap-2 min-w-[200px]">
-                        {tender.indicators.slice(0, 2).map(ind => (
+                        {tender.indicators.slice(0, 2).map((ind) => (
                           <RiskBadge key={ind.id} indicator={ind} />
                         ))}
                         {tender.indicators.length > 2 && (
@@ -211,21 +230,29 @@ const App: React.FC = () => {
                   <div className="bg-white border border-slate-200 rounded-xl p-12 flex flex-col items-center justify-center text-center">
                     <Search className="w-12 h-12 text-slate-200 mb-4" />
                     <h3 className="text-lg font-bold text-slate-800">No tenders found</h3>
-                    <p className="text-slate-500 max-w-sm mt-1">Try adjusting your search terms or running a manual seed ingestion.</p>
+                    <p className="text-slate-500 max-w-sm mt-1">
+                      Try adjusting your search terms or running a manual seed ingestion.
+                    </p>
                   </div>
                 )}
               </div>
             </div>
           </div>
         )}
-        
+
         {/* Footer */}
         <footer className="bg-white border-t border-slate-200 p-6 text-center text-slate-500 text-xs">
           <p>© 2024 OpenGov India Monitor | Build Phase 1: CPPP ePublishing Wedge</p>
           <div className="mt-2 flex justify-center gap-4">
-            <a href="#" className="hover:text-blue-600">Methodology</a>
-            <a href="#" className="hover:text-blue-600">Data Policy</a>
-            <a href="#" className="hover:text-blue-600">API Documentation</a>
+            <a href="#" className="hover:text-blue-600">
+              Methodology
+            </a>
+            <a href="#" className="hover:text-blue-600">
+              Data Policy
+            </a>
+            <a href="#" className="hover:text-blue-600">
+              API Documentation
+            </a>
           </div>
         </footer>
       </main>

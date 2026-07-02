@@ -1,4 +1,17 @@
-# Logs
+# ── Dependencies ──────────────────────────────────────────────
+node_modules
+
+# ── Build output ──────────────────────────────────────────────
+dist
+dist-ssr
+
+# ── Local env & secrets ───────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.local
+
+# ── Logs ──────────────────────────────────────────────────────
 logs
 *.log
 npm-debug.log*
@@ -7,14 +20,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# ── Editor & OS ───────────────────────────────────────────────
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 .DS_Store
 *.suo
@@ -22,3 +31,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ── Tooling ───────────────────────────────────────────────────
+.husky/_/
+
+# ── Data (external / downloaded — not ours to commit, and huge) ─
+data/aoc_tenders/
+*.db
