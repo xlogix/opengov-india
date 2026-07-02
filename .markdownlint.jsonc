@@ -6,32 +6,32 @@
   // output (no language), and bold-as-subheading in the agent guide.
   "default": true,
 
-  // Line length — command and reference tables are intentionally wider
+  // Line length - command and reference tables are intentionally wider
   // than 80 chars.
   "MD013": false,
 
-  // Table column alignment — reference tables have variable-width content
+  // Table column alignment - reference tables have variable-width content
   // rows; strict alignment would mean padding every row for no benefit.
   "MD060": false,
 
-  // Bold-as-heading — the agent guide uses **Title** as an informal
+  // Bold-as-heading - the agent guide uses **Title** as an informal
   // subheading in a few places; promoting them to real headings would
   // change the document outline.
   "MD036": false,
 
-  // Duplicate headings — restrict to flagging same-name headings only
+  // Duplicate headings - restrict to flagging same-name headings only
   // when they are direct siblings.
   "MD024": { "siblings_only": true },
 
-  // Fenced code blocks without a language — some fences contain command
+  // Fenced code blocks without a language - some fences contain command
   // output or directory trees where a language tag would be meaningless.
   "MD040": false,
 
-  // Inline HTML — the README embeds a centered banner via <div>/<img>,
+  // Inline HTML - the README embeds a centered banner via <div>/<img>,
   // and docs reference placeholders like <PR> that markdown reads as tags.
   "MD033": false,
 
-  // First-line heading — the README intentionally opens with the centered
+  // First-line heading - the README intentionally opens with the centered
   // banner (<div><img>), not an H1.
   "MD041": false,
 }

@@ -1,14 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="OpenGov India — CPPP Monitor" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
-# OpenGov India — CPPP Monitor
+# OpenGov India - CPPP Monitor
 
 **OpenGov India** is an initiative to make governance open and legible to the
 public: better visibility across government domains, plain-language
 summarization, agentic tooling, and a low-friction way to flag anomalies. This
-repository is its first module — a **CPPP Monitor** that starts with public
-procurement. It watches CPPP ePublishing / GeM tender notices, flags red-flag
+repository is its first module, a **CPPP Monitor** that starts with public
+procurement. It watches CPPP ePublishing and GeM tender notices, flags red-flag
 risk indicators, and assembles evidence packs that civil-society researchers and
 journalists can act on.
 
@@ -16,7 +12,7 @@ journalists can act on.
 
 ## Why this exists
 
-Public procurement is where a large share of public money is spent — and where a
+Public procurement is where a large share of public money is spent, and where a
 lot of it goes wrong quietly. Tender data in India is technically "public" but
 scattered across portals, buried in PDFs, and hard to compare across time and
 buyers. That opacity is the problem.
@@ -25,32 +21,42 @@ CPPP Monitor turns that raw stream into something a non-specialist can read:
 notices are normalized into a common shape, scored against a fixed set of
 red-flag rules (single-bidder awards, late corrigenda, restrictive specs,
 disproportionate eligibility, split procurement, and more), and packaged with the
-supporting documents behind each flag. The goal isn't to accuse — it's to make
+supporting documents behind each flag. The goal is not to accuse; it is to make
 the questions cheap to ask.
 
-Procurement is the **starting wedge**, not the whole vision. The broader OpenGov
-India roadmap extends the same pattern — ingest, normalize, summarize, flag —
+Procurement is the starting wedge, not the whole vision. The broader OpenGov
+India roadmap extends the same pattern (ingest, normalize, summarize, flag)
 across other government domains, leaning on agentic tooling to keep the analysis
-current as the data grows. This has been the direction from the start; growing
-public attention on procurement transparency in India only makes it more urgent
-to keep building.
+current as the data grows.
 
 ## What it does
 
-- **Tender dashboard** — searchable, sortable feed of monitored notices with value, buyer, deadline, and risk flags at a glance
-- **Risk scoring** — 15 red-flag rules across Pricing, Competition, Process, Design, and Patterns (see `constants.tsx`)
-- **Tender drill-down** — full notice detail, lifecycle timeline, corrigenda, and award-of-contract data
-- **Ingestion Center** — seed notices by reference ID, by pasting portal HTML/text, or by live Search-grounded discovery; structured fields are extracted with the Gemini API
-- **Evidence-pack framing** — each flag links back to its supporting document and text
+- **Tender dashboard**: searchable, sortable feed of monitored notices with value, buyer, deadline, and risk flags at a glance
+- **Risk scoring**: 15 red-flag rules across Pricing, Competition, Process, Design, and Patterns (see `constants.tsx`)
+- **Tender drill-down**: full notice detail, lifecycle timeline, corrigenda, and award-of-contract data
+- **Ingestion Center**: seed notices by reference ID, by pasting portal HTML/text, or by live Search-grounded discovery; structured fields are extracted with the Gemini API
+- **Evidence-pack framing**: each flag links back to its supporting document and text
 
 > The dataset ships with a mock seed (`data/mockData.ts`); the ingestion
 > "pipeline" and "background worker" in the UI are client-side simulations around
-> real Gemini extraction/search calls. There is no backend yet.
+> real Gemini extraction and search calls. There is no backend yet.
+
+## Roadmap
+
+The prototype is the front end of a larger platform. The plan builds it in
+layers, each landing on `main` shippable. Design specs live in [plans/](plans/).
+
+- **Phase 0 (done): Prototype and foundations.** Interactive dashboard on mock data, the 15-rule red-flag catalog, AI-assisted ingestion (Gemini extraction plus Google Search grounding), and repo foundations (tooling, conventions, on-page SEO).
+- **Phase 1 (next): Data foundation.** Ingest the real Indian procurement corpus into a normalized, indexed, queryable store behind a read API. The dataset (millions of CPPP ePublishing and GeM tender notices plus Award-of-Contract records) comes from the [India Procurement Watch](https://tender.sarthaksidhant.com/) scraping pipeline by Sarthak Sidhant, an independent open-source procurement-transparency project this phase builds on.
+- **Phase 2: Risk-signal engine.** Compute the red-flag rules over real data: single-bid awards, unusually short bidding windows, repeated corrigenda, EMD-to-ECV ratios, vendor concentration, and more.
+- **Phase 3: Agent layer.** An autonomous monitoring loop plus investigation agents that assemble the case behind a flag (related tenders, vendor history, price comparables) and surface ranked leads.
+- **Phase 4: Delivery.** Proactive briefings and alerts, natural-language watchlists, and an evidence viewer for journalists.
+- **Phase 5: Infrastructure.** Backend deploy, CI, and the automated test suite (see the testing conventions in [AGENTS.md](AGENTS.md)).
 
 ## Tech stack
 
-- **Vite 6 + React 19 + TypeScript** (strict), single-package frontend
-- **Tailwind** via CDN (`index.html`) + `lucide-react` icons
+- **Vite 6, React 19, TypeScript** (strict), single-package frontend
+- **Tailwind** via CDN (`index.html`) plus `lucide-react` icons
 - **`@google/genai`** (Gemini) for extraction, risk summaries, and Google Search grounding
 
 ## Run locally
@@ -74,7 +80,7 @@ Then start the dev server (<http://localhost:3000>):
 npm run dev
 ```
 
-Without a key, the mock dashboard still renders — only the AI-powered ingestion
+Without a key, the mock dashboard still renders; only the AI-powered ingestion
 and search features are disabled.
 
 ## Development
@@ -91,18 +97,9 @@ Conventions, architecture, and the full contributor guide live in
 [AGENTS.md](AGENTS.md) (with a short [CLAUDE.md](CLAUDE.md) pointer for Claude
 Code). Formatting is handled by Prettier, linting by a flat ESLint config, and a
 husky pre-commit hook runs lint-staged while pre-push runs the typecheck. Use
-conventional commits (`feat:`, `fix:`, `chore:`, …). Non-trivial features start
-with a design spec in [plans/](plans/).
-
-## Status
-
-Live pilot, Phase 1 — the CPPP ePublishing wedge. Roadmap: real ingestion
-connectors, geo analysis, and exportable evidence packs.
-
-### See also
-
-- [tender.sarthaksidhant.com](https://tender.sarthaksidhant.com/) — a related independent effort in the Indian procurement-transparency space
+conventional commits (`feat:`, `fix:`, `chore:`, and so on). Non-trivial features
+start with a design spec in [plans/](plans/).
 
 ## License
 
-Private — Synergyboat.
+Private, Synergyboat.

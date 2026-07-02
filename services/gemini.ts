@@ -1,7 +1,7 @@
 import { GoogleGenAI, Type, type GroundingChunk } from '@google/genai';
 import { TenderNotice } from '../types';
 
-/** Fields we ask Gemini to pull out of a raw portal source. All optional — the model may not find every one. */
+/** Fields we ask Gemini to pull out of a raw portal source. All optional - the model may not find every one. */
 export interface ExtractedTenderFields {
   title?: string;
   referenceNumber?: string;
