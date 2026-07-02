@@ -5,7 +5,7 @@ import prettierConfig from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default [
-  // Global ignores — must be first
+  // Global ignores - must be first
   {
     ignores: ['**/node_modules/**', '**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
   },
@@ -20,7 +20,7 @@ export default [
     files: ['**/*.{ts,tsx}'],
   })),
 
-  // App code — browser runtime + React hooks
+  // App code - browser runtime + React hooks
   {
     files: ['**/*.{ts,tsx}'],
     plugins: {
@@ -35,12 +35,12 @@ export default [
     },
     rules: {
       ...reactHooksPlugin.configs.recommended.rules,
-      // Warn (not error) — this is a fast-moving pilot; fix when practical.
+      // Warn (not error) - this is a fast-moving pilot; fix when practical.
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
 
-  // Prettier compat — always last
+  // Prettier compat - always last
   prettierConfig,
 ];

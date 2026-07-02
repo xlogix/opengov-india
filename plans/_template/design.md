@@ -1,18 +1,18 @@
-# <Feature> — Design Spec
+# <Feature> - Design Spec
 
 > Status: draft
 
 ## Summary
 
-<1–3 sentences: what changes and why. The elevator version.>
+<1-3 sentences: what changes and why. The elevator version.>
 
 ## Why this exists
 
-<The problem. What's broken, missing, or expensive today — and who feels it.>
+<The problem. What's broken, missing, or expensive today - and who feels it.>
 
 ## Approach
 
-<The chosen approach, and the 2–3 alternatives considered with the trade-off that
+<The chosen approach, and the 2-3 alternatives considered with the trade-off that
 decided it. Lead with the recommendation and the reasoning.>
 
 ## Architecture
