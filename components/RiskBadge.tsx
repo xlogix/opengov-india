@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { RiskSeverity, RiskIndicator } from '../types';
-import { AlertTriangle, Info } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 
 interface Props {
   indicator: RiskIndicator;
@@ -11,10 +10,14 @@ interface Props {
 export const RiskBadge: React.FC<Props> = ({ indicator, showDetails = false }) => {
   const getColors = (severity: RiskSeverity) => {
     switch (severity) {
-      case RiskSeverity.HIGH: return 'bg-red-50 text-red-700 border-red-200';
-      case RiskSeverity.MEDIUM: return 'bg-orange-50 text-orange-700 border-orange-200';
-      case RiskSeverity.LOW: return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      default: return 'bg-slate-50 text-slate-700 border-slate-200';
+      case RiskSeverity.HIGH:
+        return 'bg-red-50 text-red-700 border-red-200';
+      case RiskSeverity.MEDIUM:
+        return 'bg-orange-50 text-orange-700 border-orange-200';
+      case RiskSeverity.LOW:
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      default:
+        return 'bg-slate-50 text-slate-700 border-slate-200';
     }
   };
 

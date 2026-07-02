@@ -1,0 +1,5 @@
+# Call the binary directly — husky's `_/h` runtime puts `node_modules/.bin`
+# on PATH. Going through `npx` spawns an extra node-based resolver process
+# that macOS SIGKILLs (signal 9) inside the constrained git-hook subprocess
+# (see husky#1552); the direct binary avoids that and is faster.
+lint-staged

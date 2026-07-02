@@ -1,16 +1,15 @@
-
 export enum TenderStatus {
   ACTIVE = 'Active',
   CANCELLED = 'Cancelled',
   RETENDERED = 'Retendered',
   CONCLUDED = 'Concluded',
-  AOC_PUBLISHED = 'AOC Published'
+  AOC_PUBLISHED = 'AOC Published',
 }
 
 export enum RiskSeverity {
   LOW = 'Low',
   MEDIUM = 'Medium',
-  HIGH = 'High'
+  HIGH = 'High',
 }
 
 export interface RiskIndicator {

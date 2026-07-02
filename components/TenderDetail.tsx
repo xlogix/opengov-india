@@ -1,20 +1,9 @@
-
 import React, { useState, useEffect } from 'react';
 import { TenderNotice, RiskSeverity } from '../types';
 import { RiskBadge } from './RiskBadge';
 import { Timeline } from './Timeline';
 import { summarizeTenderRisk } from '../services/gemini';
-import { 
-  ArrowLeft, 
-  ExternalLink, 
-  Download, 
-  ShieldCheck, 
-  FileSearch, 
-  BarChart3,
-  ChevronRight,
-  Sparkles,
-  Loader2
-} from 'lucide-react';
+import { ArrowLeft, Download, ShieldCheck, FileSearch, BarChart3, ChevronRight, Sparkles, Loader2 } from 'lucide-react';
 
 interface Props {
   tender: TenderNotice;
@@ -35,11 +24,11 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
     fetchSummary();
   }, [tender]);
 
-  const highRiskCount = tender.indicators.filter(i => i.severity === RiskSeverity.HIGH).length;
+  const highRiskCount = tender.indicators.filter((i) => i.severity === RiskSeverity.HIGH).length;
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8">
-      <button 
+      <button
         onClick={onBack}
         className="flex items-center gap-2 text-slate-600 hover:text-blue-700 transition-colors mb-6 group"
       >
@@ -59,14 +48,16 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
                 <h1 className="text-2xl font-bold text-slate-900 mt-2">{tender.title}</h1>
               </div>
               <div className="text-right">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
-                  tender.status === 'Active' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-700'
-                }`}>
+                <span
+                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
+                    tender.status === 'Active' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-700'
+                  }`}
+                >
                   {tender.status}
                 </span>
               </div>
             </div>
-            
+
             <p className="text-slate-600 leading-relaxed mb-6">{tender.description}</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-100">
@@ -104,7 +95,7 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
               </div>
             ) : (
               <div className="text-blue-50 text-sm leading-relaxed prose-invert">
-                {aiSummary || "No analysis available."}
+                {aiSummary || 'No analysis available.'}
               </div>
             )}
             <div className="mt-4 pt-4 border-t border-white/10 flex gap-4 text-[10px] text-blue-300 font-mono uppercase tracking-widest">
@@ -133,7 +124,9 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
                   <div className="flex justify-between">
                     <div>
                       <p className="text-xs text-slate-500 font-semibold mb-1">Awarded Value</p>
-                      <p className="text-lg font-bold text-slate-900">₹{(tender.aoc.awardedValue / 10000000).toFixed(2)} Cr</p>
+                      <p className="text-lg font-bold text-slate-900">
+                        ₹{(tender.aoc.awardedValue / 10000000).toFixed(2)} Cr
+                      </p>
                     </div>
                     <div className="text-right">
                       <p className="text-xs text-slate-500 font-semibold mb-1">Total Bidders</p>
@@ -149,8 +142,11 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
           <section className="space-y-4">
             <h3 className="text-lg font-bold text-slate-900">Official Source Documents</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {tender.documents.map(doc => (
-                <div key={doc.id} className="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-300 transition-colors">
+              {tender.documents.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-300 transition-colors"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded bg-red-50 flex items-center justify-center text-red-600 font-bold text-xs">
                       {doc.type}
@@ -175,20 +171,22 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="bg-slate-50 border-b border-slate-200 p-4 flex justify-between items-center">
               <h3 className="font-bold text-slate-800">Risk Indicators</h3>
-              <span className={`text-xs font-bold px-2 py-0.5 rounded ${
-                highRiskCount > 0 ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'
-              }`}>
+              <span
+                className={`text-xs font-bold px-2 py-0.5 rounded ${
+                  highRiskCount > 0 ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'
+                }`}
+              >
                 {tender.indicators.length} Found
               </span>
             </div>
             <div className="p-4">
-              {tender.indicators.map(ind => (
+              {tender.indicators.map((ind) => (
                 <RiskBadge key={ind.id} indicator={ind} showDetails={true} />
               ))}
               <div className="mt-6 pt-4 border-t border-slate-100">
                 <p className="text-[10px] text-slate-400 leading-tight italic">
-                  Indicators are based on India-tuned Phase 1 Red-Flag rules (Rule set v1.0). 
-                  They are flags for triage, not conclusions of fraud.
+                  Indicators are based on India-tuned Phase 1 Red-Flag rules (Rule set v1.0). They are flags for triage,
+                  not conclusions of fraud.
                 </p>
               </div>
             </div>
@@ -208,13 +206,20 @@ export const TenderDetail: React.FC<Props> = ({ tender, onBack }) => {
             <h3 className="font-bold text-slate-800 mb-4">Comparable Context</h3>
             <div className="space-y-4">
               <p className="text-xs text-slate-500">Other {tender.category} tenders by this buyer:</p>
-              {[1, 2].map(i => (
-                <div key={i} className="group p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors">
+              {[1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="group p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors"
+                >
                   <div className="flex justify-between items-start">
-                    <p className="text-xs font-semibold text-slate-800 group-hover:text-blue-700">T-2023-AIIMS-{i}0{i}2</p>
+                    <p className="text-xs font-semibold text-slate-800 group-hover:text-blue-700">
+                      T-2023-AIIMS-{i}0{i}2
+                    </p>
                     <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-blue-500" />
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-1 line-clamp-1">Procurement of generic diagnostic reagents...</p>
+                  <p className="text-[10px] text-slate-500 mt-1 line-clamp-1">
+                    Procurement of generic diagnostic reagents...
+                  </p>
                 </div>
               ))}
             </div>

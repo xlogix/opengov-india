@@ -1,4 +1,3 @@
-
 import { TenderNotice, TenderStatus, RiskSeverity } from '../types';
 
 export const MOCK_TENDERS: TenderNotice[] = [
@@ -6,13 +5,14 @@ export const MOCK_TENDERS: TenderNotice[] = [
     id: 'T-2024-NIC-10293',
     referenceNumber: 'AIIMS/BBSR/S&P/2024/01',
     title: 'Procurement of High-End Dialysis Machines for Nephrology Dept',
-    description: 'Supply, installation and commissioning of 10 units of high-end dialysis machines with online HDF capability.',
+    description:
+      'Supply, installation and commissioning of 10 units of high-end dialysis machines with online HDF capability.',
     org: {
       id: 'ORG-AIIMS-BBSR',
       name: 'AIIMS Bhubaneswar',
       ministry: 'Ministry of Health and Family Welfare',
       department: 'Procurement Cell',
-      location: 'Bhubaneswar, Odisha'
+      location: 'Bhubaneswar, Odisha',
     },
     category: 'Medical Equipments',
     tenderType: 'Open Tender',
@@ -26,7 +26,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
     location: { state: 'Odisha', district: 'Khordha', pincode: '751019' },
     documents: [
       { id: 'D1', title: 'Tender Document', url: '#', type: 'PDF', checksum: 'e3b0c442', publishedAt: '2024-01-15' },
-      { id: 'D2', title: 'Technical Specs', url: '#', type: 'PDF', checksum: 'a1b2c3d4', publishedAt: '2024-01-15' }
+      { id: 'D2', title: 'Technical Specs', url: '#', type: 'PDF', checksum: 'a1b2c3d4', publishedAt: '2024-01-15' },
     ],
     corrigenda: [
       {
@@ -36,8 +36,8 @@ export const MOCK_TENDERS: TenderNotice[] = [
         summary: 'Deadline extension and minor technical spec revision (Pump flow rate).',
         affectsDates: true,
         affectsSpecs: true,
-        affectsFinancials: false
-      }
+        affectsFinancials: false,
+      },
     ],
     aoc: {
       id: 'AOC-101',
@@ -46,7 +46,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
       currency: 'INR',
       supplierName: 'MediLife Solutions Pvt Ltd',
       numberOfBidders: 1,
-      documentUrl: '#'
+      documentUrl: '#',
     },
     indicators: [
       {
@@ -55,7 +55,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
         title: 'Single bidder detected',
         description: 'Only one bidder participated in this high-value medical procurement.',
         severity: RiskSeverity.HIGH,
-        supportingText: 'See AOC document section 4.1'
+        supportingText: 'See AOC document section 4.1',
       },
       {
         id: 'R2',
@@ -63,16 +63,16 @@ export const MOCK_TENDERS: TenderNotice[] = [
         title: 'Last-minute deadline extension',
         description: 'Deadline extended just 2 days before original closing date.',
         severity: RiskSeverity.MEDIUM,
-        supportingText: 'Corrigendum 1 published on Feb 8th'
+        supportingText: 'Corrigendum 1 published on Feb 8th',
       },
       {
         id: 'R3',
         ruleId: 2,
         title: 'Awarded value > ECV',
         description: 'Award value (5.2 Cr) is 15.5% higher than Estimated Contract Value (4.5 Cr).',
-        severity: RiskSeverity.MEDIUM
-      }
-    ]
+        severity: RiskSeverity.MEDIUM,
+      },
+    ],
   },
   {
     id: 'T-2024-PWD-8821',
@@ -83,7 +83,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
       id: 'ORG-PWD-ODISHA',
       name: 'Public Works Department (Odisha)',
       ministry: 'Works Department',
-      location: 'Cuttack, Odisha'
+      location: 'Cuttack, Odisha',
     },
     category: 'Civil Works',
     tenderType: 'Limited Tender',
@@ -96,7 +96,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
     status: TenderStatus.ACTIVE,
     location: { state: 'Odisha', district: 'Cuttack' },
     documents: [
-      { id: 'D3', title: 'NIT Copy', url: '#', type: 'PDF', checksum: 'ff22ee11', publishedAt: '2024-02-01' }
+      { id: 'D3', title: 'NIT Copy', url: '#', type: 'PDF', checksum: 'ff22ee11', publishedAt: '2024-02-01' },
     ],
     corrigenda: [],
     indicators: [
@@ -105,9 +105,9 @@ export const MOCK_TENDERS: TenderNotice[] = [
         ruleId: 10,
         title: 'Unusually short bidding window',
         description: 'Only 14 days allowed for submission of a complex civil works tender.',
-        severity: RiskSeverity.MEDIUM
-      }
-    ]
+        severity: RiskSeverity.MEDIUM,
+      },
+    ],
   },
   {
     id: 'T-2024-EDU-5501',
@@ -118,7 +118,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
       id: 'ORG-DPI-KAR',
       name: 'Dept of Public Instruction (Karnataka)',
       ministry: 'Education Department',
-      location: 'Bengaluru, Karnataka'
+      location: 'Bengaluru, Karnataka',
     },
     category: 'IT Equipments',
     tenderType: 'Open Tender',
@@ -131,7 +131,7 @@ export const MOCK_TENDERS: TenderNotice[] = [
     status: TenderStatus.CONCLUDED,
     location: { state: 'Karnataka', district: 'Bengaluru Urban' },
     documents: [
-      { id: 'D4', title: 'Main RFP', url: '#', type: 'PDF', checksum: 'dd99aa33', publishedAt: '2024-01-20' }
+      { id: 'D4', title: 'Main RFP', url: '#', type: 'PDF', checksum: 'dd99aa33', publishedAt: '2024-01-20' },
     ],
     corrigenda: [
       {
@@ -141,8 +141,8 @@ export const MOCK_TENDERS: TenderNotice[] = [
         summary: 'Revision of processor speed requirement and RAM capacity.',
         affectsDates: false,
         affectsSpecs: true,
-        affectsFinancials: false
-      }
+        affectsFinancials: false,
+      },
     ],
     indicators: [
       {
@@ -151,8 +151,8 @@ export const MOCK_TENDERS: TenderNotice[] = [
         title: 'Restrictive language detected',
         description: 'Specifications match exactly with a specific flagship tablet model.',
         severity: RiskSeverity.HIGH,
-        supportingText: 'See Section 5.2 (Processor & OS requirement)'
-      }
-    ]
-  }
+        supportingText: 'See Section 5.2 (Processor & OS requirement)',
+      },
+    ],
+  },
 ];
