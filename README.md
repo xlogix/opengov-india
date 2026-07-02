@@ -102,4 +102,4 @@ start with a design spec in [plans/](plans/).
 
 ## License
 
-Private, Synergyboat.
+A personal project by Abhishek Uniyal.
