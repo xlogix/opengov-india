@@ -1,5 +1,5 @@
 {
   "name": "OpenGov India - CPPP Monitor",
-  "description": "A transparency dashboard for monitoring Indian public procurement (CPPP ePublishing), identifying red-flag indicators, and generating evidence packs for civil society and journalists.",
+  "description": "OpenGov India is an open-governance initiative for public visibility across government. Its first module, the CPPP Monitor, tracks Indian public-procurement tenders (CPPP ePublishing & GeM), flags red-flag risk indicators, and builds evidence packs for journalists and civil society.",
   "requestFramePermissions": []
 }
