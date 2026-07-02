@@ -92,20 +92,22 @@ export const IngestionCenter: React.FC<Props> = ({ onTenderIngested }) => {
 
     try {
       let extracted: ExtractedTenderFields = {};
+      const query = inputValue.trim();
+      const paste = pasteData.trim();
 
       if (syncMode === 'search') {
-        addLog(`[SEARCH] Connecting to Google Search grounding for query: ${inputValue}`, 'INFO');
-        const discovery = await discoverRealTenderDetails(inputValue);
+        addLog(`[SEARCH] Connecting to Google Search grounding for query: ${query}`, 'INFO');
+        const discovery = await discoverRealTenderDetails(query);
         addLog(`[SEARCH] Discovered details: ${discovery.text.substring(0, 50)}...`, 'SUCCESS');
         // Fallback for demo if search doesn't return structured data
-        extracted = { title: `Search Result: ${inputValue}`, referenceNumber: inputValue, category: 'Discovered' };
+        extracted = { title: `Search Result: ${query}`, referenceNumber: query, category: 'Discovered' };
       } else if (syncMode === 'paste') {
-        addLog(`[AI-PARSER] Analyzing pasted portal data (${pasteData.length} chars)...`, 'INFO');
-        extracted = await extractFromPortalSource(pasteData);
+        addLog(`[AI-PARSER] Analyzing pasted portal data (${paste.length} chars)...`, 'INFO');
+        extracted = await extractFromPortalSource(paste);
       } else {
-        addLog(`[FETCH] Calling CPPP ePublishing Gateway for ID: ${inputValue}`, 'INFO');
+        addLog(`[FETCH] Calling CPPP ePublishing Gateway for ID: ${query}`, 'INFO');
         await new Promise((r) => setTimeout(r, 1500));
-        extracted = { title: `Tender ${inputValue}`, referenceNumber: inputValue };
+        extracted = { title: `Tender ${query}`, referenceNumber: query };
       }
 
       addLog(`[VALIDATOR] Mapping to OCDS Schema...`, 'INFO');
